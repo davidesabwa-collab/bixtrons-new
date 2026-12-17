@@ -53,11 +53,18 @@ function bx_single_product_actions() {
         <?php if ( ! defined( 'YITH_YWRAQ_VERSION' ) ) : // YITH adds its own "Add to Quote" button. ?>
         <a class="bx-btn bx-btn--ghost" href="<?php echo esc_url( home_url( '/request-quote/' ) ); ?>">Request a Quote</a>
         <?php endif; ?>
-        <?php echo bx_share_button( get_permalink( $product->get_id() ), $product->get_name(), 'Share this product' ); // phpcs:ignore ?>
     </div>
     <?php
 }
 add_action( 'woocommerce_single_product_summary', 'bx_single_product_actions', 35 );
+
+/** Share goes after the ordering and quote buttons. */
+add_action( 'woocommerce_single_product_summary', function () {
+    global $product;
+    if ( $product ) {
+        echo '<div class="bx-share-row">' . bx_share_button( get_permalink( $product->get_id() ), $product->get_name(), 'Share this product' ) . '</div>'; // phpcs:ignore
+    }
+}, 39 );
 
 /**
  * Product cards in shop loops: WhatsApp shortcut.

@@ -483,3 +483,6 @@ body.admin-bar .bx-header{top:32px}
 @media (max-width:1099.98px){.bx-nav{overflow-x:hidden}}
 .bx-nav__top:focus:not(:focus-visible){outline:0}
 @media (max-width:760px){.bx-brands .brands__brand-section .bx-wordmark{font-size:1.15rem}}
+
+.bx-share-row{clear:both;margin:.25rem 0 .75rem}
+.bx-shop-wrap .yith-ywraq-add-to-quote{margin-bottom:.5rem}
