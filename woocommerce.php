@@ -23,7 +23,11 @@ if ( is_shop() ) {
 }
 ?>
 <div class="bx-shop-wrap">
-<?php woocommerce_content(); ?>
+<?php
+if ( ! is_product() ) {
+    bx_product_search();
+}
+woocommerce_content(); ?>
 </div>
 <?php
 get_footer();

@@ -29,6 +29,7 @@ echo $bx_term->description ? esc_html( wp_strip_all_tags( $bx_term->description 
 </div>
 
 <div class="bx-shop-wrap">
+<?php bx_product_search(); ?>
 <?php if ( $bx_kids && ! is_wp_error( $bx_kids ) ) : ?>
 <div class="bx-subcats">
 <?php foreach ( $bx_kids as $bx_k ) : ?>

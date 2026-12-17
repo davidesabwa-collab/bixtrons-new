@@ -33,7 +33,7 @@ $bx_first   = $bx_offices[0];
 <div class="bx-panel">
 <h3><?php echo esc_html( $o['name'] ); ?></h3>
 <p><?php echo implode( '<br/>', array_map( 'esc_html', $o['address'] ) ); ?></p>
-<?php if ( ! empty( $o['care'] ) ) : ?><p class="bx-care"><strong>Customer Care:</strong> <a href="tel:+<?php echo esc_attr( $o['wa_raw'] ); ?>"><?php echo esc_html( $o['whatsapp'] ); ?></a> (call or WhatsApp)</p><?php endif; ?>
+<?php if ( ! empty( $o['care'] ) ) : ?><p class="bx-care"><strong>Customer Care:</strong> <a href="tel:<?php echo esc_attr( $o['care_raw'] ); ?>"><?php echo esc_html( $o['care'] ); ?></a></p><?php endif; ?>
 <p><strong>Phone:</strong> <a href="tel:<?php echo esc_attr( $o['phone_raw'] ); ?>"><?php echo esc_html( $o['phone'] ); ?></a><br/>
 <strong>WhatsApp:</strong> <a href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron', $o['wa_raw'] ) ); ?>" rel="noopener" target="_blank"><?php echo esc_html( $o['whatsapp'] ); ?></a><br/>
 <strong>Email:</strong> <a href="mailto:<?php echo esc_attr( $o['email'] ); ?>"><?php echo esc_html( $o['email'] ); ?></a></p>

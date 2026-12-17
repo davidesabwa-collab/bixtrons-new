@@ -7,7 +7,7 @@ bx_page_hero( 'Installations', 'Supply, installation and maintenance' );
 <div class="bx-page bx-services-list">
 <?php foreach ( bx_installations() as $slug => $i ) : ?>
 <article class="bx-service" id="<?php echo esc_attr( $slug ); ?>">
-    <img alt="" loading="lazy" width="120" height="120" src="<?php echo esc_url( bx_icon_url( $i['icon'] ) ); ?>">
+    <img alt="" loading="lazy" width="120" height="120" src="<?php echo esc_url( bx_photo_url( $i['icon'] ) ); ?>">
     <div>
         <h2><?php echo esc_html( $i['name'] ); ?></h2>
         <p class="bx-service__sub"><?php echo esc_html( $i['title'] ); ?></p>

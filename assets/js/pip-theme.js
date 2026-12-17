@@ -13,7 +13,7 @@
   if (header) {
     var burger = header.querySelector('.bx-burger');
     var drops = all('.bx-nav__item--drop', header);
-    var wide = window.matchMedia('(min-width: 1100px)');
+    var wide = window.matchMedia('(min-width: 1260px)');
 
     var closeAll = function (except) {
       drops.forEach(function (li) {

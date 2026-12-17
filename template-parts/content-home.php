@@ -56,7 +56,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 <div class="bx-lines__grid">
 <?php foreach ( bx_product_lines() as $bx_line ) : ?>
 <a class="bx-line" href="<?php echo esc_url( bx_line_url( $bx_line ) ); ?>">
-<img alt="" loading="lazy" width="96" height="96" src="<?php echo esc_url( bx_icon_url( $bx_line['icon'] ) ); ?>"/>
+<img alt="" loading="lazy" width="96" height="96" src="<?php echo esc_url( bx_photo_url( $bx_line['icon'] ) ); ?>"/>
 <h3><?php echo esc_html( $bx_line['name'] ); ?></h3>
 <p><?php echo esc_html( $bx_line['blurb'] ); ?></p>
 <span class="bx-line__go">Shop &amp; request a quote &rarr;</span>
@@ -71,7 +71,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 <h2>Industries We Serve</h2>
 <ul>
 <?php foreach ( bx_industries() as $bx_ind ) : ?>
-<li class="animation-element slide-up"><?php echo esc_html( $bx_ind ); ?></li>
+<li><?php echo esc_html( $bx_ind ); ?></li>
 <?php endforeach; ?>
 </ul>
 </div>
@@ -143,7 +143,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 <?php foreach ( bx_offices() as $bx_o ) : ?>
 <div class="bx-offices__item">
 <h3><?php echo esc_html( $bx_o['name'] ); ?></h3>
-<?php if ( ! empty( $bx_o['care'] ) ) : ?><p class="bx-care">Customer Care: <a href="tel:+<?php echo esc_attr( $bx_o['wa_raw'] ); ?>"><?php echo esc_html( $bx_o['whatsapp'] ); ?></a></p><?php endif; ?>
+<?php if ( ! empty( $bx_o['care'] ) ) : ?><p class="bx-care">Customer Care: <a href="tel:<?php echo esc_attr( $bx_o['care_raw'] ); ?>"><?php echo esc_html( $bx_o['care'] ); ?></a></p><?php endif; ?>
 <p><?php echo implode( '<br/>', array_map( 'esc_html', $bx_o['address'] ) ); ?></p>
 <p><a href="tel:<?php echo esc_attr( $bx_o['phone_raw'] ); ?>"><?php echo esc_html( $bx_o['phone'] ); ?></a> &middot; <a href="mailto:<?php echo esc_attr( $bx_o['email'] ); ?>"><?php echo esc_html( $bx_o['email'] ); ?></a></p>
 <p><a class="bx-btn bx-btn--red" href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron', $bx_o['wa_raw'] ) ); ?>" rel="noopener" target="_blank">WhatsApp <?php echo esc_html( $bx_o['city'] ); ?></a></p>

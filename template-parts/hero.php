@@ -17,7 +17,7 @@ $bx_slides[] = array( 'DOSH Audits & Trainings', 'Statutory safety audits, train
         <div class="bx-cover__copy">
             <p class="bx-cover__kicker">Safety &middot; Health &middot; Environment &middot; Quality</p>
             <h1>Safety without <em>compromise.</em></h1>
-            <p class="bx-cover__lead">PPE, laboratory, fire, monitoring and electrical safety solutions, supplied, installed and maintained across East and Central Africa.</p>
+            <p class="bx-cover__lead">Direct importers and suppliers of PPE, laboratory, fire, monitoring and electrical safety solutions, installed and maintained across East and Central Africa.</p>
             <div class="bx-cover__cta">
                 <a class="bx-btn bx-btn--red" href="<?php echo esc_url( $bx_shop ); ?>">Shop Products</a>
                 <a class="bx-btn bx-btn--ghost" href="<?php echo esc_url( home_url( '/request-quote/' ) ); ?>">Request a Quote</a>
@@ -26,7 +26,7 @@ $bx_slides[] = array( 'DOSH Audits & Trainings', 'Statutory safety audits, train
         <div class="bx-cover__stage" data-bx-rotator>
 <?php foreach ( $bx_slides as $bx_i => $bx_s ) : ?>
             <a class="bx-slide<?php echo 0 === $bx_i ? ' is-active' : ''; ?>" href="<?php echo esc_url( $bx_s[2] ); ?>">
-                <span class="bx-slide__art"><img alt="" width="220" height="220" <?php echo $bx_i > 1 ? 'loading="lazy" ' : ''; ?>src="<?php echo esc_url( bx_icon_url( $bx_s[3] ) ); ?>"></span>
+                <span class="bx-slide__art"><img alt="" width="220" height="220" <?php echo $bx_i > 1 ? 'loading="lazy" ' : ''; ?>src="<?php echo esc_url( bx_photo_url( $bx_s[3] ) ); ?>"></span>
                 <strong><?php echo esc_html( $bx_s[0] ); ?></strong>
                 <span class="bx-slide__text"><?php echo esc_html( $bx_s[1] ); ?></span>
             </a>

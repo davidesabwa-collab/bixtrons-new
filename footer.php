@@ -46,7 +46,7 @@ $bx_shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink
 <div class="links" id="footer-contact">
 <?php foreach ( $bx_offices as $o ) : ?>
 <h4><?php echo esc_html( strtoupper( $o['name'] ) ); ?>: </h4>
-<?php if ( ! empty( $o['care'] ) ) : ?><p class="bx-care">Customer Care: <a href="tel:+<?php echo esc_attr( $o['wa_raw'] ); ?>"><?php echo esc_html( $o['whatsapp'] ); ?></a></p><?php endif; ?>
+<?php if ( ! empty( $o['care'] ) ) : ?><p class="bx-care">Customer Care: <a href="tel:<?php echo esc_attr( $o['care_raw'] ); ?>"><?php echo esc_html( $o['care'] ); ?></a></p><?php endif; ?>
 <p><?php echo implode( '<br/>', array_map( 'esc_html', $o['address'] ) ); ?></p>
 <p><strong><a href="tel:<?php echo esc_attr( $o['phone_raw'] ); ?>"><?php echo esc_html( $o['phone'] ); ?></a></strong><br/>
 <a href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron', $o['wa_raw'] ) ); ?>" target="_blank" rel="noopener">WhatsApp <?php echo esc_html( $o['whatsapp'] ); ?></a><br/>

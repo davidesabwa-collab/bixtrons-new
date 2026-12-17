@@ -173,7 +173,7 @@
       var qa = h('div', 'bxc__quick');
       var o = cfg.offices[0];
       var wa = h('a', 'bxc__q bxc__q--wa', 'WhatsApp'); wa.href = 'https://wa.me/' + o.wa + '?text=' + encodeURIComponent('Hello Bixtron'); wa.target = '_blank'; wa.rel = 'noopener';
-      var tel = h('a', 'bxc__q', 'Call ' + o.city); tel.href = 'tel:' + o.phoneRaw;
+      var tel = h('a', 'bxc__q', 'Customer Care'); tel.href = 'tel:' + o.phoneRaw;
       qa.appendChild(wa); qa.appendChild(tel); root.appendChild(qa);
     }
     root.appendChild(body); root.appendChild(foot);

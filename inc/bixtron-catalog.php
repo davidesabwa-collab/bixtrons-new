@@ -20,7 +20,7 @@ function bx_product_lines() {
         'ppe' => array(
             'name'  => 'PPE',
             'long'  => 'Personal Protective Equipment',
-            'blurb' => 'Head, eye, hearing, respiratory, height safety and protective clothing.',
+            'blurb' => 'Head, eye, hearing, respiratory, hand, foot and height protection, work and medical clothing.',
             'cat'   => '',
             'page'  => 'ppe',
             'icon'  => 'ppe',
@@ -33,7 +33,8 @@ function bx_product_lines() {
             'cat'   => 'lockout-loto-supplies',
             'icon'  => 'loto',
             'items' => array(
-                'loto' => array( 'Lockout / Tagout (LOTO) Kits and Supplies', 'Lockout devices, padlocks and tags for isolating energy sources during maintenance.', '' ),
+                'loto' => array( 'LOTO Station', 'Wall-mounted lockout station that keeps padlocks, hasps and tags where the work happens.', '' ),
+                'loto-accessories' => array( 'LOTO Accessories', 'Padlocks, hasps, tags, breaker and valve lockouts for isolating energy sources.', '' ),
             ),
         ),
         'showers' => array(
@@ -43,8 +44,13 @@ function bx_product_lines() {
             'cat'   => 'emergency-safety-showers-eye-wash-stations',
             'icon'  => 'shower',
             'items' => array(
-                'eyewash'  => array( 'Eye Wash Stations', 'Wall-mounted, pedestal and portable eye wash stations.', 'eyewash-stations' ),
-                'shower'   => array( 'Emergency Safety Showers', 'Drench showers for areas where chemicals or heat are handled.', 'emergency-showers' ),
+                'drench-single' => array( 'Single Head Drench Hose', 'Hand-held drench hose with a single spray head.', 'drench-hose' ),
+                'drench-double' => array( 'Double Head Drench Hose', 'Hand-held drench hose with two spray heads for both eyes.', 'drench-hose' ),
+                'shower' => array( 'Ceiling Mount Emergency Shower', 'Ceiling-mounted drench shower with a pull handle.', 'emergency-showers' ),
+                'shower-wall' => array( 'Wall Mount Emergency Shower', 'Wall-mounted drench shower for corridors and work areas.', 'emergency-showers' ),
+                'eyewash' => array( 'Wall Mount Eye Wash', 'Wall-mounted eye wash basin with push-plate operation.', 'eyewash-stations' ),
+                'eyewash-bottle' => array( 'Eye Wash Bottle Station', 'Bottled eye wash station for places without plumbing.', 'eyewash-stations' ),
+                'eyewash-pedestal' => array( 'Pedestal Eye Wash', 'Floor-standing eye wash on a pedestal.', 'eyewash-stations' ),
                 'combined' => array( 'Combined Emergency Shower and Eye Wash', 'A single unit with both a drench shower and an eye wash.', 'emergency-showers' ),
             ),
         ),
@@ -55,9 +61,10 @@ function bx_product_lines() {
             'cat'   => 'fire-safety-equipment',
             'icon'  => 'fire',
             'items' => array(
-                'extinguisher' => array( 'Fire Extinguishers', 'Portable and trolley extinguishers for the fire classes on your site.', '' ),
-                'alarm'        => array( 'Fire Alarm Systems', 'Detection and alarm systems, supplied and installed.', '' ),
-                'suppression'  => array( 'Fire Suppression Systems', 'Fixed suppression systems for high-risk rooms and equipment.', '' ),
+                'extinguisher' => array( 'Fire Extinguishers', 'CO2, foam, powder and water extinguishers for the fire classes on your site.', '' ),
+                'suppression' => array( 'Fire Suppression Systems', 'Fixed suppression systems for high-risk rooms and equipment.', '' ),
+                'alarm' => array( 'Conventional Fire Alarm System', 'Zoned detection and alarm panels with call points, detectors and sounders.', '' ),
+                'alarm-addressable' => array( 'Addressable Fire Alarm System', 'Addressable panels that identify exactly which device raised the alarm.', '' ),
             ),
         ),
         'firstaid' => array(
@@ -67,7 +74,10 @@ function bx_product_lines() {
             'cat'   => 'first-aid-supplies',
             'icon'  => 'firstaid',
             'items' => array(
-                'firstaid' => array( 'First Aid Kits', 'Workplace first aid kits and cabinets, supplied, installed and refilled.', '' ),
+                'firstaid-home' => array( 'Home Use First Aid Kit', 'Compact first aid kit for the home.', '' ),
+                'firstaid-vehicle' => array( 'Vehicle and Travel First Aid Kit', 'Portable first aid kit for vehicles and travel.', '' ),
+                'firstaid' => array( 'Workplace First Aid Kit', 'Workplace first aid kits and cabinets, supplied, installed and refilled.', '' ),
+                'firstaid-trauma' => array( 'Trauma First Aid Kit', 'Trauma kit for serious injuries and emergency response teams.', '' ),
             ),
         ),
         'spill' => array(
@@ -77,7 +87,9 @@ function bx_product_lines() {
             'cat'   => 'spill-containment-supplies',
             'icon'  => 'spill',
             'items' => array(
-                'spill' => array( 'Spill Containment Supplies', 'Spill kits, absorbents and containment for chemicals and oils.', '' ),
+                'spill' => array( 'Chemical Spill Kits', 'Absorbents, socks and protective items for chemical spills.', '' ),
+                'spill-bio' => array( 'Biohazard Spill Kits', 'Kits for cleaning up blood and other biological spills.', '' ),
+                'spill-oil' => array( 'Oil Spill Kits', 'Oil-only absorbents and socks for fuel and oil spills.', '' ),
             ),
         ),
         'monitoring' => array(
@@ -87,12 +99,13 @@ function bx_product_lines() {
             'cat'   => 'hse-monitoring-devices',
             'icon'  => 'gas',
             'items' => array(
-                'gas'          => array( 'Gas Detectors', 'Portable and fixed gas detection for toxic, flammable and oxygen hazards.', 'gas-detection' ),
-                'noise'        => array( 'Noise Meters', 'Sound level meters and dosimeters for workplace noise surveys.', '' ),
-                'temperature'  => array( 'Temperature Monitors', 'Thermometers and monitors for stores, processes and work areas.', '' ),
-                'rapidtest'    => array( 'Rapid Test Kits', 'Rapid screening kits, including drugs and alcohol testing.', 'drugs-alcohol-testing' ),
+                'gas-fixed' => array( 'Fixed Gas Detectors', 'Fixed-point gas detection with audible and visual alarms.', 'gas-detection' ),
+                'gas' => array( 'Portable Gas Detectors', 'Portable detectors for toxic, flammable and oxygen hazards.', 'gas-detection' ),
+                'rapidtest' => array( 'Rapid Test Kits', 'Rapid test strips and screening kits.', 'drugs-alcohol-testing' ),
+                'datalogger' => array( 'Data Loggers', 'Loggers that record temperature, humidity and other readings over time.', '' ),
+                'temperature' => array( 'Temperature Monitoring Devices', 'Thermometers and monitors for stores, processes and work areas.', '' ),
+                'noise' => array( 'Noise Meters', 'Sound level meters for workplace noise surveys.', '' ),
                 'breathalyzer' => array( 'Breathalyzers', 'Breath alcohol testers for fitness-for-work checks.', 'drugs-alcohol-testing' ),
-                'datalogger'   => array( 'Data Loggers', 'Loggers that record temperature, humidity and other readings over time.', '' ),
             ),
         ),
         'lab' => array(
@@ -102,9 +115,12 @@ function bx_product_lines() {
             'cat'   => 'lab-equipment',
             'icon'  => 'fumehood',
             'items' => array(
-                'fumehood' => array( 'Fume Hoods', 'Ducted and ductless fume hoods for chemical handling.', 'fume-hoods' ),
-                'bsc'      => array( 'Biosafety Cabinets', 'Biological safety cabinets for protecting the operator, sample and room.', 'biosafety-cabinets' ),
-                'laminar'  => array( 'Laminar Flow Cabinets', 'Clean-air benches for contamination-sensitive work.', '' ),
+                'bsc1' => array( 'Class I Biosafety Cabinet', 'Protects the operator and the room while handling biological agents.', 'biosafety-cabinets' ),
+                'bsc' => array( 'Class II Biosafety Cabinet', 'Protects the operator, the sample and the room.', 'biosafety-cabinets' ),
+                'bsc3' => array( 'Class III Biosafety Cabinet', 'Fully enclosed glovebox cabinet for the highest level of containment.', 'biosafety-cabinets' ),
+                'fumehood' => array( 'Ducted Fume Hood', 'Ducted fume hood that exhausts chemical fumes out of the building.', 'fume-hoods' ),
+                'ductless' => array( 'Ductless Fume Hood', 'Filtered fume hood for places where ducting is not practical.', 'fume-hoods' ),
+                'laminar' => array( 'Laminar Flow Cabinet', 'Clean-air cabinet for contamination-sensitive work.', '' ),
             ),
         ),
         'electrical' => array(
@@ -114,13 +130,39 @@ function bx_product_lines() {
             'cat'   => 'electrical-safety-equipment',
             'icon'  => 'electrical',
             'items' => array(
-                'storage'  => array( 'Electrical Tool Storage and Equipment Management', 'Storage and management for electrical safety tools and equipment.', '' ),
-                'liveline' => array( 'Live-Line Operation Tools', 'Insulated tools for work on or near energised lines.', '' ),
-                'voltage'  => array( 'Voltage Detection Instruments', 'Testers and detectors that confirm whether a conductor is live.', '' ),
+                'mats' => array( 'Electrical Insulation Mats', 'Insulating rubber floor matting for switch rooms and panels.', 'insulated-electrical-mats' ),
+                'stools' => array( 'Insulation Stools', 'Insulating stools for work on electrical panels and switchgear.', '' ),
+                'storage' => array( 'Electrical Storage Cabinets', 'Storage and management cabinets for electrical safety tools.', '' ),
                 'earthing' => array( 'Grounding and Earthing Equipment', 'Portable earthing sets and grounding accessories.', '' ),
-                'mats'     => array( 'Electrical Insulating Rubber Mats', 'Insulating floor matting for switch rooms and panels.', 'insulated-electrical-mats' ),
+                'liveline' => array( 'Live-Line Operation Tools', 'Insulated tools for work on or near energised lines.', '' ),
+                'voltage' => array( 'Voltage Detection Instruments', 'Testers and detectors that confirm whether a conductor is live.', '' ),
             ),
         ),
+    );
+}
+
+/** PPE groups added from the client's notes: category slug => name, blurb, items. */
+function bx_ppe_groups() {
+    return array(
+        'hand-protection' => array( 'name' => 'Hand Protection', 'blurb' => 'Industrial, chemical, welding, electrical, examination and riding gloves, plus elbow caps.', 'items' => array(
+            'gloves-industrial' => array( 'Industrial Safety Gloves', 'Impact and general-purpose work gloves.' ),
+            'gloves-chemical' => array( 'Chemical Resistant Gloves', 'Gauntlet gloves for handling chemicals and oils.' ),
+            'gloves-welding' => array( 'Welding Gloves', 'Leather gauntlets against heat and sparks.' ),
+            'gloves-electrical' => array( 'Electrical Insulating Gloves', 'Insulating rubber gloves for electrical work.' ),
+            'gloves-medical' => array( 'Examination Gloves', 'Disposable latex and nitrile gloves.' ),
+            'gloves-riding' => array( 'Riding Gloves', 'Reinforced gloves for riders.' ),
+            'elbow' => array( 'Elbow Caps', 'Elbow protectors for impact and abrasion.' ),
+        ) ),
+        'foot-protection' => array( 'name' => 'Foot Protection', 'blurb' => 'Safety boots, gumboots, crocs and knee guards.', 'items' => array(
+            'boots' => array( 'Safety Boots', 'Safety footwear with protective toe caps.' ),
+            'gumboots' => array( 'Gumboots', 'Waterproof boots for wet and dirty areas.' ),
+            'crocs' => array( 'Crocs (Medical Clogs)', 'Easy-clean clogs for hospitals, labs and kitchens.' ),
+            'knee' => array( 'Knee Guards', 'Knee protectors for kneeling work and riding.' ),
+        ) ),
+        'medical-clothing' => array( 'name' => 'Medical Clothing', 'blurb' => 'Scrubs and gowns for hospitals and laboratories.', 'items' => array(
+            'scrubs' => array( 'Medical Scrubs', 'Disposable and re-usable scrubs.' ),
+            'gowns' => array( 'Surgical Gowns', 'Disposable and re-usable surgical gowns.' ),
+        ) ),
     );
 }
 
@@ -148,7 +190,7 @@ function bx_sheq() {
 
 /** Industries served. */
 function bx_industries() {
-    return array( 'Healthcare', 'Manufacturing', 'Processing', 'Storage', 'Mining', 'Pharmaceuticals', 'Logistics', 'Transport', 'Construction', 'Packaging', 'Hotel', 'Aviation', 'Oil and Gas' );
+    return array( 'Healthcare', 'Manufacturing', 'Processing', 'Storage', 'Mining', 'Pharmaceuticals', 'Transport and Logistics', 'Construction', 'Packaging', 'Hotel', 'Aviation', 'Oil and Gas' );
 }
 
 function bx_line_url( $line ) {
@@ -165,6 +207,15 @@ function bx_line_url( $line ) {
         }
     }
     return home_url( '/shop/' );
+}
+
+/** Photo for a line/service (supplied by the client), by icon key. */
+function bx_photo_url( $icon ) {
+    $key = 'alarm' === $icon ? 'fire' : $icon;
+    if ( is_file( PIP_THEME_DIR . '/assets/images/catalog/photos/' . $key . '.jpg' ) ) {
+        return pip_asset( 'images/catalog/photos/' . $key . '.jpg' );
+    }
+    return bx_icon_url( $icon );
 }
 
 /** Illustration for a line/service (our own drawings, assets/images/catalog). */

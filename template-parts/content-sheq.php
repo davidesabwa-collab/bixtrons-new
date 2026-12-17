@@ -5,6 +5,7 @@
 bx_page_hero( 'S.H.E.Q', 'Safety, Health, Environment & Quality' );
 ?>
 <div class="bx-page bx-services-list">
+<p class="bx-intro"><?php echo esc_html( bx_company()['services'][2]['text'] ); ?></p>
 <?php foreach ( bx_sheq() as $slug => $i ) : ?>
 <article class="bx-service" id="<?php echo esc_attr( $slug ); ?>">
     <img alt="" loading="lazy" width="120" height="120" src="<?php echo esc_url( bx_icon_url( $i['icon'] ) ); ?>">

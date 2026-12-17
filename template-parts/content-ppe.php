@@ -3,7 +3,7 @@
  * Template part: PPE landing (links to the existing PPE categories).
  */
 bx_page_hero( 'Personal Protective Equipment', 'PPE' );
-$bx_ppe = array( 'head-protection', 'eye-protection', 'hearing-protection', 'respiratory-protection', 'height-safety', 'clothing' );
+$bx_ppe = array( 'head-protection', 'eye-protection', 'hearing-protection', 'respiratory-protection', 'hand-protection', 'foot-protection', 'height-safety', 'clothing', 'medical-clothing' );
 ?>
 <div class="bx-page">
 <div class="bx-lines__grid">

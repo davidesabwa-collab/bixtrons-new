@@ -35,7 +35,7 @@ function bx_chat_config() {
             'label'   => $o['country'] . ' (' . $o['city'] . ')',
             'city'    => $o['city'],
             'phone'   => $o['phone'],
-            'phoneRaw' => $o['phone_raw'],
+            'phoneRaw' => ! empty( $o['care_raw'] ) ? $o['care_raw'] : $o['phone_raw'],
             'wa'      => $o['wa_raw'],
             'email'   => $o['email'],
         );

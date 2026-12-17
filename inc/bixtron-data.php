@@ -20,7 +20,7 @@ function bx_company() {
         'short'       => 'Bixtron',
         'tagline'     => 'Safety | Health | Environment | Quality',
         'motto'       => 'Safety without compromise',
-        'intro'       => 'Your true industrial partner across East and Central Africa.',
+        'intro'       => 'Direct importers and suppliers: your true industrial partner across East and Central Africa.',
         'about_long'  => 'For the last 20 years we have offered the market bespoke and integrated Safety, Health, Environmental & Quality (SHEQ) management systems and the related supplies solutions, while growing our product lines and partnering with leading global players to become a one-stop shop for industrial work-place safety and health needs.',
         'about_ims'   => 'We have adopted an Integrated Management Systems (IMS) approach to address quality, safety-health and environmental concerns across all our work set-ups, and we are ISO 9001:2015 QMS, ISO 45001:2018 OH&SMS and ISO 14001:2015 EMS certified.',
         'about_reg'   => 'Bixtron Safety Handlers (BSH) Ltd operates in the East African region with two autonomous branches, in Kenya (Nairobi) and Uganda (Kampala). We are fully registered under each state\'s laws, and additionally registered with UNGM (United Nations Global Marketplace), SAM (System for Award Management, USA) and each East African state\'s public procurement and disposal authority databases.',
@@ -32,26 +32,10 @@ function bx_company() {
         ),
         'registrations' => array( 'UNGM', 'SAM (USA)', 'Public Procurement & Disposal Authorities (East Africa)' ),
         'services'    => array(
-            array(
-                'title' => 'Imports & Supply',
-                'text'  => 'Importation and supply of Personal Protective Equipment (PPE) from the world\'s leading manufacturers.',
-                'slug'  => 'height-safety',
-            ),
-            array(
-                'title' => 'Laboratory & Scientific Safety',
-                'text'  => 'Importation, supply and installation of research-centre safety systems, scientific safety equipment, and specialised safety tools and fittings.',
-                'slug'  => 'cabinets',
-            ),
-            array(
-                'title' => 'OSH Consultancy & Audits',
-                'text'  => 'Design of Occupational Health and Safety (OSH), quality and environmental management systems and programmes, including industrial safety audits, assessments and OSH trainings.',
-                'slug'  => '',
-            ),
-            array(
-                'title' => 'Certification Support',
-                'text'  => 'Preparing and supporting institutions through ISO certification, or CE certification of their products.',
-                'slug'  => '',
-            ),
+            array( 'title' => 'Direct Importers & Suppliers', 'text' => 'We are direct importers and suppliers of Personal Protective Equipment (PPE) from the world\'s leading manufacturers.', 'slug' => 'height-safety' ),
+            array( 'title' => 'Laboratory & Scientific Safety', 'text' => 'Direct importers and suppliers of research-centre safety systems, scientific safety equipment and specialised safety tools and fittings, with installation.', 'slug' => 'lab-equipment' ),
+            array( 'title' => 'OHS Management Systems', 'text' => 'Occupational safety and health management systems for every entity and industry, complying with international standards ISO 9001:2015 (QMS), ISO 14001:2015 (EMS), ISO 45001:2018 (OHSMS) and regional DOSH requirements.', 'slug' => '' ),
+            array( 'title' => 'Certification Support', 'text' => 'Preparing and supporting institutions through ISO certification, or CE certification of their products.', 'slug' => '' ),
         ),
         'strengths'   => array(
             array( 'title' => 'Authentic products', 'text' => 'We partner with leading manufacturers so every product and system meets international safety standards.' ),
@@ -78,7 +62,8 @@ function bx_offices() {
             'whatsapp'  => '+254 722 861 183',
             'wa_raw'    => '254722861183',
             'email'     => 'customer_care@bixtrons.com',
-            'care'      => true, // show as the Customer Care contact
+            'care'      => '+254 796 625 863', // Customer Care line given by the client
+            'care_raw'  => '+254796625863',
             'map'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'New Commercial House, Commercial Street, Enterprise Road, Nairobi, Kenya' ),
         ),
         array(
@@ -110,8 +95,7 @@ function bx_socials() {
 }
 
 /**
- * Brands, as listed by the client (BSH Website Adjustments, Dec 2026).
- * A brand without a logo file shows as a name tile.
+ * Brands, as confirmed by the client (Dec 2026). A brand without a logo file shows as a name tile.
  */
 function bx_brands() {
     return array(
@@ -119,24 +103,24 @@ function bx_brands() {
         array( 'name' => '3M', 'logo' => '3m.png' ),
         array( 'name' => 'Singer', 'logo' => 'singer.png' ),
         array( 'name' => 'DuPont', 'logo' => 'dupont.png' ),
-        array( 'name' => 'Pulsen', 'logo' => '' ),
-        array( 'name' => 'Biobase', 'logo' => '' ),
-        array( 'name' => 'Esco', 'logo' => '' ),
-        array( 'name' => 'Labconco', 'logo' => '' ),
-        array( 'name' => 'RKI', 'logo' => '' ),
-        array( 'name' => 'Welken', 'logo' => '' ),
-        array( 'name' => 'Drager', 'logo' => '' ),
-        array( 'name' => 'Moldex', 'logo' => '' ),
-        array( 'name' => 'Vaultex', 'logo' => '' ),
+        array( 'name' => 'Paulsen', 'logo' => '' ),
+        array( 'name' => 'Biobase', 'logo' => 'biobase.png' ),
+        array( 'name' => 'Esco', 'logo' => 'esco.png' ),
+        array( 'name' => 'Labconco', 'logo' => 'labconco.png' ),
+        array( 'name' => 'RKI', 'logo' => 'rki.png' ),
+        array( 'name' => 'Senko', 'logo' => 'senko.png' ),
+        array( 'name' => 'Welken', 'logo' => 'welken.png' ),
+        array( 'name' => 'Drager', 'logo' => 'drager.png' ),
+        array( 'name' => 'Moldex', 'logo' => 'moldex.png' ),
+        array( 'name' => 'Vaultex', 'logo' => 'vaultex.png' ),
         array( 'name' => 'LOTO Safety', 'logo' => '' ),
         array( 'name' => 'Brady', 'logo' => 'brady.png' ),
         array( 'name' => 'Bradley', 'logo' => '' ),
-        array( 'name' => 'Haier', 'logo' => '' ),
         array( 'name' => 'Honeywell', 'logo' => 'honeywell.png' ),
-        array( 'name' => 'UNI-T', 'logo' => '' ),
-        array( 'name' => 'Asenware', 'logo' => '' ),
-        array( 'name' => 'Aramex', 'logo' => '' ),
-        array( 'name' => 'Jiankun', 'logo' => '' ),
+        array( 'name' => 'UNI-T', 'logo' => 'uni-t.png' ),
+        array( 'name' => 'Asenware', 'logo' => 'asenware.png' ),
+        array( 'name' => 'Amerex', 'logo' => 'amerex.png' ),
+        array( 'name' => 'Jiankun', 'logo' => 'jiankun.png' ),
     );
 }
 

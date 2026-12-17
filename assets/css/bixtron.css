@@ -382,7 +382,7 @@ body.admin-bar .bx-header{top:32px}
 .bx-header.is-menu-open .bx-burger span:nth-child(2){opacity:0}
 .bx-header.is-menu-open .bx-burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-@media (max-width:1099.98px){
+@media (max-width:1259.98px){
   :root{--bx-hh:76px}
   .bx-header__logo img{height:60px}
   .bx-header__inner{padding:0 4%}
@@ -480,9 +480,29 @@ body.admin-bar .bx-header{top:32px}
 .bx-brands .brands__brand-section{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important}
 .bx-brands .brands__brand-section .bx-wordmark{display:block;font-size:1.45rem;color:#1d2a38;margin:0}
 /* drawer only: on desktop any overflow rule on .bx-nav clips the dropdowns */
-@media (max-width:1099.98px){.bx-nav{overflow-x:hidden}}
+@media (max-width:1259.98px){.bx-nav{overflow-x:hidden}}
 .bx-nav__top:focus:not(:focus-visible){outline:0}
 @media (max-width:760px){.bx-brands .brands__brand-section .bx-wordmark{font-size:1.15rem}}
 
 .bx-share-row{clear:both;margin:.25rem 0 .75rem}
 .bx-shop-wrap .yith-ywraq-add-to-quote{margin-bottom:.5rem}
+
+/* ---------- v3.1: Bookman, photos, search ---------- */
+body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.bxc,.woocommerce{font-family:"BX Bookman","Bookman Old Style",serif}
+.bx-nav__top{font-size:.92rem;letter-spacing:.02em;padding-left:.65rem;padding-right:.65rem;white-space:nowrap}
+.bx-nav__list{gap:.15rem}
+.bx-cover h1{font-size:clamp(2.1rem,4.6vw,3.9rem)}
+.bx-slide__art img{width:clamp(150px,19vw,230px);height:clamp(150px,19vw,230px);object-fit:contain;mix-blend-mode:multiply}
+.bx-slide strong{font-size:clamp(1.15rem,1.8vw,1.5rem)}
+.bx-line img{width:100%;height:170px;object-fit:contain;mix-blend-mode:multiply}
+.bx-service img{width:150px;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.bx-service{grid-template-columns:170px 1fr}
+.bx-hero h1{font-size:clamp(2rem,4.6vw,3.6rem)}
+.bx-lead__text h1{font-size:clamp(2.1rem,5vw,4rem)}
+.bx-intro{font-size:1.1rem}
+.bx-search{display:flex;gap:.6rem;max-width:720px;margin:0 0 1.75rem}
+.bx-search input[type=search]{flex:1;min-width:0;padding:.85rem 1.1rem;border:2px solid var(--bx-primary);border-radius:8px;font-size:1rem;margin:0;background:#fff}
+.bx-search .bx-btn{border-radius:8px}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.bx-service{grid-template-columns:1fr}.bx-service img{width:100%;height:190px}.bx-search{flex-direction:column}}
+@media (max-width:480px){.bx-cover h1{font-size:2rem}.bx-hero h1{font-size:1.75rem;overflow-wrap:break-word}.bx-lead__text h1{font-size:1.8rem}.bx-section__head h2{font-size:1.4rem}}

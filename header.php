@@ -52,6 +52,7 @@ foreach ( bx_sheq() as $bx_slug => $bx_s ) {
         <button type="button" class="bx-burger" aria-controls="bx-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
         <nav class="bx-nav" id="bx-nav" aria-label="Main">
             <ul class="bx-nav__list">
+                <li class="bx-nav__item"><a class="bx-nav__top" href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
 <?php foreach ( $bx_menu as $bx_label => $bx_links ) : ?>
                 <li class="bx-nav__item bx-nav__item--drop">
                     <button type="button" class="bx-nav__top" aria-expanded="false"><?php echo esc_html( $bx_label ); ?></button>
