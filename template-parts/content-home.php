@@ -4,56 +4,24 @@
  */
 ?>
 <div class="site-content" id="content" style="padding:0;">
-<!-- START: Hero Banner -->
-<div class="container-full site-content__hero" id="global-hero">
-<!-- <div class="empowered-text">
-                    <h1>WHAT WE PROTECT IS <br/><span>EVERYTHING<span>.</span><sup>&trade;</sup></span></h1>
-                </div> -->
-<!-- <div id="hero-industrial" class="hero__protection hero-half animation-element slide-left" role="img" aria-label="industrial background">
-                    <div id="hero-angles-left" class="hero-angles animation-element slide-left"></div>
-                    <div id="hero-chevrons-left" class="hero-chevrons animation-element slide-left"></div>
-                    <div id="workers-left" class="hero-figure" role="img" aria-label="industry worker operating machinery"></div>
-               
-                </div>
-
-
-                <div id="hero-consumer" class="hero__empowered hero-half animation-element slide-right" role="img" aria-label="construction background">
-                    <div id="hero-angles-right" class="hero-angles animation-element slide-right"></div>
-                    <div id="hero-chevrons-right" class="hero-chevrons animation-element slide-right"></div>
-                    <div id="worker-right" class="hero-figure" role="img" aria-label="construction worker sanding wood"></div>
-                </div> -->
-<div id="WWPIE-Header">
-<div class="hero-text-container">
-<h1>SAFETY <br class="mobile-break"/>WITHOUT <br/><span>COMPROMISE<span>.</span></span></h1>
-<h2><span class="hero-subtext__phrase">YOUR PEOPLE.</span> <span class="hero-subtext__phrase">YOUR WORKPLACE.</span> <span class="hero-subtext__phrase">YOUR BUSINESS.</span></h2>
-</div>
-<img alt="" class="hero-red-chevron" src="<?php echo pip_asset('images/wwpie-chevron.webp'); ?>"/>
-</div> <!-- END WWPIE-Header-->
-<div class="hero__nav-links">
-<a class="nav-links__link" href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) ); ?>">Shop</a>
-<a class="nav-links__link" href="<?php echo esc_url( home_url( '/#industrial-channels' ) ); ?>">Products</a>
-<a class="nav-links__link" href="<?php echo esc_url( home_url( '/#key-brands' ) ); ?>">Brands</a>
-<a class="nav-links__link" href="<?php echo esc_url( home_url( '/request-quote/' ) ); ?>">Get a Quote</a>
-<a class="nav-links__link" href="<?php echo esc_url( home_url( '/our-locations/' ) ); ?>">Locations</a>
-<a class="nav-links__link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a>
-</div>
-</div>
-<!-- END: Hero Banner -->
+<?php get_template_part( 'template-parts/hero' ); ?>
 <?php
 $bx_company = bx_company();
-$bx_cats    = bx_top_categories( 12 );
 $bx_shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 
-// Featured products, falling back to the newest ones (IDs cached for 12h).
+// Featured products: anything starred in WooCommerce first, then one from each of several product areas (cached 12h).
 $bx_products = array();
 if ( function_exists( 'wc_get_products' ) ) {
     $bx_ids = get_transient( 'bx_home_products' );
     if ( ! is_array( $bx_ids ) ) {
-        $bx_found = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'featured' => true, 'return' => 'ids' ) );
-        if ( count( $bx_found ) < 8 ) {
-            $bx_found = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'orderby' => 'date', 'order' => 'DESC', 'return' => 'ids' ) );
+        $bx_ids = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'featured' => true, 'return' => 'ids' ) );
+        foreach ( array( 'gas-detection', 'safety-helmet', 'fume-hoods', 'harnesses', 'fire-safety-equipment', 'reusable-half-mask', 'first-aid-supplies', 'safety-spectacles' ) as $bx_slug ) {
+            if ( count( $bx_ids ) >= 8 ) {
+                break;
+            }
+            $bx_one = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'exclude' => $bx_ids, 'meta_key' => '_thumbnail_id', 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $bx_slug ) ) ) );
+            $bx_ids = array_merge( $bx_ids, $bx_one );
         }
-        $bx_ids = $bx_found;
         set_transient( 'bx_home_products', $bx_ids, 12 * HOUR_IN_SECONDS );
     }
     $bx_products = array_filter( array_map( 'wc_get_product', $bx_ids ) );
@@ -68,45 +36,46 @@ if ( function_exists( 'wc_get_products' ) ) {
 <div class="key-brands-container bx-brands">
 <?php foreach ( bx_brands() as $bx_brand ) : ?>
 <div class="brands__brand-section reg-logo">
-<?php if ( $bx_brand['url'] ) : ?><a aria-label="<?php echo esc_attr( $bx_brand['name'] ); ?>" href="<?php echo esc_url( $bx_brand['url'] ); ?>" rel="noopener" target="_blank"><?php endif; ?>
-<img alt="<?php echo esc_attr( $bx_brand['name'] ); ?>" src="<?php echo esc_url( pip_asset( 'images/bixtron/brands/' . $bx_brand['logo'] ) ); ?>"/>
-<?php if ( $bx_brand['url'] ) : ?></a><?php endif; ?>
+<?php if ( $bx_brand['logo'] ) : ?>
+<img alt="<?php echo esc_attr( $bx_brand['name'] ); ?>" loading="lazy" src="<?php echo esc_url( pip_asset( 'images/bixtron/brands/' . $bx_brand['logo'] ) ); ?>"/>
+<?php else : ?>
+<span class="bx-wordmark"><?php echo esc_html( $bx_brand['name'] ); ?></span>
+<?php endif; ?>
 </div>
 <?php endforeach; ?>
 </div>
 </div>
 <!-- END: Brands -->
 
-<!-- START: Product categories -->
-<div class="site-content__channels" id="industrial-channels">
-<div class="channels__title">
-<h2>Shop by Category</h2>
+<!-- START: Product lines -->
+<div class="bx-section bx-lines" id="industrial-channels">
+<div class="bx-section__head">
+<h2>Our Products</h2>
+<a class="bx-link" href="<?php echo esc_url( $bx_shop ); ?>">Shop all &rarr;</a>
 </div>
-<?php foreach ( $bx_cats as $bx_i => $bx_cat ) :
-    $bx_id = 'bx-cat-' . (int) $bx_cat['term']->term_id; ?>
-<section class="animation-element slide-up video-small bx-tile" id="<?php echo esc_attr( $bx_id ); ?>">
-<a href="<?php echo esc_url( $bx_cat['url'] ); ?>">
-<div class="full-wrap" id="channel-<?php echo esc_attr( $bx_id ); ?>" data-bx-bg="<?php echo esc_url( $bx_cat['image'] ); ?>">
-<div class="title-wrap" style="pointer-events:none;">
-<h2><?php echo esc_html( $bx_cat['name'] ); ?></h2>
-<p class="bx-tile__count"><?php echo esc_html( sprintf( _n( '%d product', '%d products', $bx_cat['count'], 'hello-elementor-pip' ), $bx_cat['count'] ) ); ?></p>
-</div>
-</div>
+<div class="bx-lines__grid">
+<?php foreach ( bx_product_lines() as $bx_line ) : ?>
+<a class="bx-line" href="<?php echo esc_url( bx_line_url( $bx_line ) ); ?>">
+<img alt="" loading="lazy" width="96" height="96" src="<?php echo esc_url( bx_icon_url( $bx_line['icon'] ) ); ?>"/>
+<h3><?php echo esc_html( $bx_line['name'] ); ?></h3>
+<p><?php echo esc_html( $bx_line['blurb'] ); ?></p>
+<span class="bx-line__go">Shop &amp; request a quote &rarr;</span>
 </a>
-</section>
 <?php endforeach; ?>
-<section class="animation-element slide-up video-small bx-tile bx-tile--all" id="bx-cat-all">
-<a href="<?php echo esc_url( $bx_shop ); ?>">
-<div class="full-wrap">
-<div class="title-wrap" style="pointer-events:none;">
-<h2>Shop All Products</h2>
-<p class="bx-tile__count">Browse the full catalogue</p>
 </div>
 </div>
-</a>
-</section>
+<!-- END: Product lines -->
+
+<!-- START: Industries -->
+<div class="bx-industries" id="industries">
+<h2>Industries We Serve</h2>
+<ul>
+<?php foreach ( bx_industries() as $bx_ind ) : ?>
+<li class="animation-element slide-up"><?php echo esc_html( $bx_ind ); ?></li>
+<?php endforeach; ?>
+</ul>
 </div>
-<!-- END: Product categories -->
+<!-- END: Industries -->
 
 <?php if ( $bx_products ) : ?>
 <!-- START: Featured products -->
@@ -126,6 +95,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 <a class="bx-btn bx-btn--red" href="<?php echo esc_url( get_permalink( $bx_p->get_id() ) ); ?>">View</a>
 <a class="bx-btn bx-btn--ghost" href="<?php echo esc_url( bx_whatsapp_url( $bx_msg ) ); ?>" rel="noopener" target="_blank">WhatsApp</a>
 </div>
+<?php echo bx_share_button( get_permalink( $bx_p->get_id() ), $bx_p->get_name() ); // phpcs:ignore ?>
 </article>
 <?php endforeach; ?>
 </div>
@@ -173,6 +143,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 <?php foreach ( bx_offices() as $bx_o ) : ?>
 <div class="bx-offices__item">
 <h3><?php echo esc_html( $bx_o['name'] ); ?></h3>
+<?php if ( ! empty( $bx_o['care'] ) ) : ?><p class="bx-care">Customer Care: <a href="tel:+<?php echo esc_attr( $bx_o['wa_raw'] ); ?>"><?php echo esc_html( $bx_o['whatsapp'] ); ?></a></p><?php endif; ?>
 <p><?php echo implode( '<br/>', array_map( 'esc_html', $bx_o['address'] ) ); ?></p>
 <p><a href="tel:<?php echo esc_attr( $bx_o['phone_raw'] ); ?>"><?php echo esc_html( $bx_o['phone'] ); ?></a> &middot; <a href="mailto:<?php echo esc_attr( $bx_o['email'] ); ?>"><?php echo esc_html( $bx_o['email'] ); ?></a></p>
 <p><a class="bx-btn bx-btn--red" href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron', $bx_o['wa_raw'] ) ); ?>" rel="noopener" target="_blank">WhatsApp <?php echo esc_html( $bx_o['city'] ); ?></a></p>
@@ -181,9 +152,3 @@ if ( function_exists( 'wc_get_products' ) ) {
 </div>
 <!-- END: Offices -->
 </div>
-<script>
-(function(){var t=document.querySelectorAll('[data-bx-bg]');if(!t.length)return;function s(e){e.style.backgroundImage="url('"+e.getAttribute('data-bx-bg')+"')";e.removeAttribute('data-bx-bg');}
-if(!('IntersectionObserver' in window)){for(var i=0;i<t.length;i++)s(t[i]);return;}
-var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){s(x.target);o.unobserve(x.target);}});},{rootMargin:'400px 0px'});
-for(var j=0;j<t.length;j++)o.observe(t[j]);})();
-</script>

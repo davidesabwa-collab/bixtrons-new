@@ -116,7 +116,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'wp_head', function () {
     $base  = PIP_THEME_URI . '/assets/fonts/';
-    $fonts = array( 'roboto-400-latin.woff2', 'roboto-condensed-700-latin.woff2', 'anton-latin.woff2' );
+    $fonts = array( 'roboto-400-latin.woff2', 'roboto-condensed-700-latin.woff2' );
     foreach ( $fonts as $f ) {
         echo '<link rel="preload" href="' . esc_url( $base . $f ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
     }

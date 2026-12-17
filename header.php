@@ -1,15 +1,38 @@
 <?php
 /**
- * Header template - Bixtron Safety Handlers (Hello Elementor child, PIP-style layout)
+ * Header: full-colour Bixtron logo + About Us | Products | Installations | S.H.E.Q | Brands | Shop.
+ * Desktop: hover/click dropdowns. Below 1100px: drawer with accordion sections (assets/js/pip-theme.js).
  */
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-$bx_cats   = function_exists( 'bx_top_categories' ) ? bx_top_categories( 12 ) : array();
-$bx_shop   = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-$bx_cart   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
-$bx_count  = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
-$bx_quote  = home_url( '/request-quote/' );
+$bx_shop  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+$bx_cart  = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
+$bx_count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+
+$bx_menu = array(
+    'About Us'      => array(
+        array( 'Who We Are', home_url( '/about/' ) ),
+        array( 'Industries We Serve', home_url( '/#industries' ) ),
+        array( 'Quality & Certifications', home_url( '/quality-certifications/' ) ),
+        array( 'Our Locations', home_url( '/our-locations/' ) ),
+        array( 'Contact Us', home_url( '/contact/' ) ),
+        array( 'Legal & Privacy', home_url( '/legal/' ) ),
+    ),
+    'Products'      => array(),
+    'Installations' => array(),
+    'S.H.E.Q'       => array(),
+);
+foreach ( bx_product_lines() as $bx_line ) {
+    $bx_menu['Products'][] = array( $bx_line['name'], bx_line_url( $bx_line ) );
+}
+$bx_menu['Products'][] = array( 'Shop All Products', $bx_shop );
+foreach ( bx_installations() as $bx_slug => $bx_i ) {
+    $bx_menu['Installations'][] = array( $bx_i['name'], home_url( '/installations/#' . $bx_slug ) );
+}
+foreach ( bx_sheq() as $bx_slug => $bx_s ) {
+    $bx_menu['S.H.E.Q'][] = array( $bx_s['name'], home_url( '/sheq/#' . $bx_slug ) );
+}
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -21,56 +44,36 @@ $bx_quote  = home_url( '/request-quote/' );
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<header class="site-header">
-<div class="header-bottom-border"><!-- Border to place nav item dropdowns underneath header background --></div>
-<nav class="site-header__site-nav">
-<a aria-label="Bixtron Safety Handlers home" class="nav-pip-global" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-<img alt="Bixtron Safety Handlers" id="logo-img-black" src="<?php echo esc_url( pip_asset( 'images/bixtron/bixtron-logo-tab.svg' ) ); ?>"/>
-</a>
-<button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu" style="display:none;background:none;border:none;font-size:28px;cursor:pointer;color:#111;padding:5px 12px;margin-left:auto;">&#9776;</button>
-<ul class="site-nav__nav-center">
-<li class="parent-link">
-<span aria-haspopup="true" role="button" tabindex="0">About Us</span>
-<ul>
-<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">Who We Are</a></li>
-<li><a href="<?php echo esc_url( home_url( '/quality-certifications/' ) ); ?>">Quality &amp; Certifications</a></li>
-<li><a href="<?php echo esc_url( home_url( '/our-locations/' ) ); ?>">Our Locations</a></li>
-<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a></li>
-<li><a href="<?php echo esc_url( home_url( '/legal/' ) ); ?>">Legal &amp; Privacy</a></li>
-</ul>
-</li>
-<li class="parent-link">
-<span aria-haspopup="true" role="button" tabindex="0">Products</span>
-<ul>
-<?php foreach ( $bx_cats as $c ) : ?>
-<li><a href="<?php echo esc_url( $c['url'] ); ?>"><?php echo esc_html( $c['name'] ); ?></a></li>
+<header class="bx-header">
+    <div class="bx-header__inner">
+        <a class="bx-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Bixtron Safety Handlers home">
+            <img src="<?php echo esc_url( pip_asset( 'images/bixtron/bixtron-logo-header.png' ) ); ?>" alt="Bixtron Safety Handlers" width="720" height="272">
+        </a>
+        <button type="button" class="bx-burger" aria-controls="bx-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+        <nav class="bx-nav" id="bx-nav" aria-label="Main">
+            <ul class="bx-nav__list">
+<?php foreach ( $bx_menu as $bx_label => $bx_links ) : ?>
+                <li class="bx-nav__item bx-nav__item--drop">
+                    <button type="button" class="bx-nav__top" aria-expanded="false"><?php echo esc_html( $bx_label ); ?></button>
+                    <ul class="bx-nav__sub">
+<?php foreach ( $bx_links as $bx_l ) : ?>
+                        <li><a href="<?php echo esc_url( $bx_l[1] ); ?>"><?php echo esc_html( $bx_l[0] ); ?></a></li>
 <?php endforeach; ?>
-<li><a href="<?php echo esc_url( $bx_shop ); ?>">Shop All Products</a></li>
-</ul>
-</li>
-<li class="nav-center__logo-container">
-<a aria-label="Bixtron Safety Handlers home" class="logo-container__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-<img alt="Bixtron Safety Handlers" id="logo-img-white" src="<?php echo esc_url( bx_logo( 'color' ) ); ?>"/>
-</a>
-</li>
-<li class="parent-link">
-<span aria-haspopup="true" role="button" tabindex="0">Our Brands</span>
-<ul>
-<?php foreach ( bx_brands() as $b ) : ?>
-<li><a href="<?php echo esc_url( home_url( '/#key-brands' ) ); ?>"><?php echo esc_html( $b['name'] ); ?></a></li>
+                    </ul>
+                </li>
 <?php endforeach; ?>
-</ul>
-</li>
-<li class="parent-link">
-<span aria-haspopup="true" role="button" tabindex="0">Order</span>
-<ul>
-<li><a href="<?php echo esc_url( $bx_shop ); ?>">Shop Online</a></li>
-<li><a href="<?php echo esc_url( $bx_quote ); ?>">Request a Quote</a></li>
-<li><a href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron, I would like to place an order.' ) ); ?>" target="_blank" rel="noopener">Order via WhatsApp</a></li>
-<li><a href="<?php echo esc_url( $bx_cart ); ?>">Cart<?php echo $bx_count ? ' (' . $bx_count . ')' : ''; ?></a></li>
-<li><a href="<?php echo esc_url( home_url( '/my-account/' ) ); ?>">My Account</a></li>
-</ul>
-</li>
-</ul>
-</nav>
+                <li class="bx-nav__item"><a class="bx-nav__top" href="<?php echo esc_url( home_url( '/#key-brands' ) ); ?>">Brands</a></li>
+                <li class="bx-nav__item bx-nav__item--drop bx-nav__item--cta">
+                    <button type="button" class="bx-nav__top" aria-expanded="false">Shop<?php echo $bx_count ? ' (' . $bx_count . ')' : ''; ?></button>
+                    <ul class="bx-nav__sub bx-nav__sub--right">
+                        <li><a href="<?php echo esc_url( $bx_shop ); ?>">Shop Online</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/request-quote/' ) ); ?>">Request a Quote</a></li>
+                        <li><a href="<?php echo esc_url( bx_whatsapp_url( 'Hello Bixtron, I would like to place an order.' ) ); ?>" target="_blank" rel="noopener">Order via WhatsApp</a></li>
+                        <li><a href="<?php echo esc_url( $bx_cart ); ?>">Cart<?php echo $bx_count ? ' (' . $bx_count . ')' : ''; ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/my-account/' ) ); ?>">My Account</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </header>

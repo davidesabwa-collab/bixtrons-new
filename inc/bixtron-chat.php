@@ -19,7 +19,8 @@ function bx_chat_topics() {
         'quote'  => 'Get a quote',
         'product' => 'Product enquiry',
         'advice' => 'Technical advice',
-        'audit'  => 'Safety audit or training',
+        'install' => 'Installation or servicing',
+        'audit'  => 'DOSH audit or training',
         'iso'    => 'ISO certification support',
         'other'  => 'Something else',
     );
@@ -40,8 +41,8 @@ function bx_chat_config() {
         );
     }
     $cats = array();
-    foreach ( bx_top_categories( 12 ) as $c ) {
-        $cats[] = html_entity_decode( $c['name'], ENT_QUOTES, 'UTF-8' );
+    foreach ( bx_product_lines() as $line ) {
+        $cats[] = $line['name'];
     }
     $product = null;
     if ( function_exists( 'is_product' ) && is_product() ) {
@@ -54,7 +55,7 @@ function bx_chat_config() {
         'rest'       => esc_url_raw( rest_url( 'bixtron/v1/enquiry' ) ),
         'topics'     => bx_chat_topics(),
         'offices'    => $offices,
-        'categories' => array_slice( $cats, 0, 8 ),
+        'categories' => $cats,
         'product'    => $product,
         'shop'       => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ),
         'legal'      => home_url( '/legal/' ),

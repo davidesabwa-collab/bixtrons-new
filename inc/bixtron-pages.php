@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'BX_PAGES_VERSION', '2' );
+define( 'BX_PAGES_VERSION', '3' );
 
 function bx_required_pages() {
     return array(
@@ -20,6 +20,9 @@ function bx_required_pages() {
         'our-locations'          => 'Our Locations',
         'quality-certifications' => 'Quality & Certifications',
         'legal'                  => 'Legal & Privacy',
+        'ppe'                    => 'PPE',
+        'installations'          => 'Installations',
+        'sheq'                   => 'S.H.E.Q',
     );
 }
 

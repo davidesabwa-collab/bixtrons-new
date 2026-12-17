@@ -39,3 +39,9 @@ Secrets: `DEPLOY_TOKEN`, `CF_ZONE_ID`, `CF_API_TOKEN`.
 1. Import the WooCommerce database (`new_bixtrons_database.sql`, prefix `wpke_`) so `new.bixtrons.com` stops redirecting to `/wp-admin/install.php`, and make sure `wp-content/uploads` and the plugins above are on the server.
 2. Replace the placeholder text on the Privacy Policy, FAQ, Support, Payment and Refund pages (they still contain WordPress/Lorem ipsum filler on bixtrons.com).
 3. Replace the remaining PIP photographs (hero background `wwpie-hero-background.webp`, brand section backgrounds in `assets/images/brands/`) with Bixtron imagery.
+
+## Catalogue structure (client spec, Dec 2026)
+`inc/bixtron-catalog.php` holds the Products, Installations, S.H.E.Q and Industries lists used by the menu, home page,
+landing pages and chat. After adding a product line or item there, run on the server:
+`wp eval-file seed-catalog.php <folder-of-item-PNGs>` (`tools/seed-catalog.php`, pictures in `tools/seed-images/`).
+The pictures are placeholder illustrations: replace each product's image in WooCommerce when real photos arrive.

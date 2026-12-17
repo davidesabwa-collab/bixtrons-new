@@ -53,6 +53,7 @@ function bx_single_product_actions() {
         <?php if ( ! defined( 'YITH_YWRAQ_VERSION' ) ) : // YITH adds its own "Add to Quote" button. ?>
         <a class="bx-btn bx-btn--ghost" href="<?php echo esc_url( home_url( '/request-quote/' ) ); ?>">Request a Quote</a>
         <?php endif; ?>
+        <?php echo bx_share_button( get_permalink( $product->get_id() ), $product->get_name(), 'Share this product' ); // phpcs:ignore ?>
     </div>
     <?php
 }
@@ -67,6 +68,7 @@ function bx_loop_whatsapp_button() {
         return;
     }
     echo '<a class="bx-btn bx-btn--ghost bx-btn--block" href="' . esc_url( bx_product_whatsapp_url( $product ) ) . '" rel="noopener" target="_blank">Order via WhatsApp</a>';
+    echo bx_share_button( get_permalink( $product->get_id() ), $product->get_name() ); // phpcs:ignore
 }
 add_action( 'woocommerce_after_shop_loop_item', 'bx_loop_whatsapp_button', 15 );
 

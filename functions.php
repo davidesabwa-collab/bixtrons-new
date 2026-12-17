@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PIP_THEME_VERSION', '2.1.0' );
+define( 'PIP_THEME_VERSION', '3.0.0' );
 define( 'PIP_THEME_DIR', get_stylesheet_directory() );
 define( 'PIP_THEME_URI', get_stylesheet_directory_uri() );
 
@@ -25,6 +25,7 @@ if ( ! defined( 'BX_BUILD' ) ) {
  * Bixtron company data + helpers (logo, offices, brands, categories).
  */
 require_once PIP_THEME_DIR . '/inc/bixtron-data.php';
+require_once PIP_THEME_DIR . '/inc/bixtron-catalog.php';
 require_once PIP_THEME_DIR . '/inc/bixtron-pages.php';
 require_once PIP_THEME_DIR . '/inc/bixtron-woocommerce.php';
 require_once PIP_THEME_DIR . '/inc/bixtron-descriptions.php';
@@ -54,9 +55,8 @@ function pip_theme_enqueue_assets() {
     wp_enqueue_style( 'hello-elementor-pip-style', get_stylesheet_uri(), array( 'bx-pip' ), $v );
     wp_enqueue_style( 'bixtron-css', pip_asset( 'css/bixtron.css' ), array( 'hello-elementor-pip-style' ), $v );
 
-    // Dropdowns, scroll-to-top and scroll animations. Deferred: nothing needs it before first paint.
-    wp_enqueue_script( 'jquery' );
-    wp_enqueue_script( 'pip-theme-init', pip_asset( 'js/pip-theme.js' ), array( 'jquery' ), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    // Menu, cover animation, share buttons, scroll effects. No jQuery needed.
+    wp_enqueue_script( 'pip-theme-init', pip_asset( 'js/pip-theme.js' ), array(), $v, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action( 'wp_enqueue_scripts', 'pip_theme_enqueue_assets', 20 );
 
@@ -84,7 +84,7 @@ add_action( 'after_setup_theme', 'pip_theme_setup' );
  * Body class filter for special layouts
  */
 function pip_theme_body_classes( $classes ) {
-    if ( is_page( array( 'about', 'contact', 'our-locations', 'quality-certifications', 'legal' ) ) ) {
+    if ( is_page( array( 'about', 'contact', 'our-locations', 'quality-certifications', 'legal', 'ppe', 'installations', 'sheq' ) ) ) {
         $classes[] = 'bx-company-page';
     }
     if ( is_front_page() ) {

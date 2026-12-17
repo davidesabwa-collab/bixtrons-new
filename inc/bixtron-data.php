@@ -78,6 +78,7 @@ function bx_offices() {
             'whatsapp'  => '+254 722 861 183',
             'wa_raw'    => '254722861183',
             'email'     => 'customer_care@bixtrons.com',
+            'care'      => true, // show as the Customer Care contact
             'map'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( 'New Commercial House, Commercial Street, Enterprise Road, Nairobi, Kenya' ),
         ),
         array(
@@ -109,15 +110,33 @@ function bx_socials() {
 }
 
 /**
- * Brands Bixtron stocks (logos taken from the live media library).
+ * Brands, as listed by the client (BSH Website Adjustments, Dec 2026).
+ * A brand without a logo file shows as a name tile.
  */
 function bx_brands() {
     return array(
-        array( 'name' => 'Portwest',  'logo' => 'portwest.png',  'url' => 'https://www.portwest.com/' ),
-        array( 'name' => '3M Scott',  'logo' => '3m-scott.png',  'url' => 'https://www.3m.com/' ),
-        array( 'name' => 'Novax',     'logo' => 'novax.png',     'url' => '' ),
-        array( 'name' => 'REDA Safe', 'logo' => 'reda-safe.png', 'url' => '' ),
-        array( 'name' => 'Singer',    'logo' => 'singer.png',    'url' => '' ),
+        array( 'name' => 'Portwest', 'logo' => 'portwest.png' ),
+        array( 'name' => '3M', 'logo' => '3m.png' ),
+        array( 'name' => 'Singer', 'logo' => 'singer.png' ),
+        array( 'name' => 'DuPont', 'logo' => 'dupont.png' ),
+        array( 'name' => 'Pulsen', 'logo' => '' ),
+        array( 'name' => 'Biobase', 'logo' => '' ),
+        array( 'name' => 'Esco', 'logo' => '' ),
+        array( 'name' => 'Labconco', 'logo' => '' ),
+        array( 'name' => 'RKI', 'logo' => '' ),
+        array( 'name' => 'Welken', 'logo' => '' ),
+        array( 'name' => 'Drager', 'logo' => '' ),
+        array( 'name' => 'Moldex', 'logo' => '' ),
+        array( 'name' => 'Vaultex', 'logo' => '' ),
+        array( 'name' => 'LOTO Safety', 'logo' => '' ),
+        array( 'name' => 'Brady', 'logo' => 'brady.png' ),
+        array( 'name' => 'Bradley', 'logo' => '' ),
+        array( 'name' => 'Haier', 'logo' => '' ),
+        array( 'name' => 'Honeywell', 'logo' => 'honeywell.png' ),
+        array( 'name' => 'UNI-T', 'logo' => '' ),
+        array( 'name' => 'Asenware', 'logo' => '' ),
+        array( 'name' => 'Aramex', 'logo' => '' ),
+        array( 'name' => 'Jiankun', 'logo' => '' ),
     );
 }
 

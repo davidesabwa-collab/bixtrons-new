@@ -33,11 +33,12 @@
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
 
   /* ---------------------------------------------------------------- steps */
-  var QUOTE_TOPICS = ['quote', 'product', 'advice'];
+  var QUOTE_TOPICS = ['quote', 'product', 'advice', 'install'];
   var PLACEHOLDERS = {
     quote: 'e.g. 20 x P3 filters, size M, delivery to Nairobi',
     product: 'Which product, how many, and any size or colour',
     advice: 'Describe the hazard or task you need protection for',
+    install: 'What needs installing or servicing, and where?',
     audit: 'Tell us about your site, number of staff and what you need',
     iso: 'Which ISO standard are you working towards?',
     other: 'How can we help?'
