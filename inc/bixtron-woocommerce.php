@@ -36,7 +36,7 @@ function bx_product_search() {
     ?>
     <form class="bx-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
         <label class="screen-reader-text" for="bx-s">Search products</label>
-        <input type="search" id="bx-s" name="s" placeholder="Search products, e.g. helmet, gloves, fume hood" value="<?php echo esc_attr( get_search_query() ); ?>">
+        <input type="search" id="bx-s" name="s" placeholder="Search products" value="<?php echo esc_attr( get_search_query() ); ?>">
         <input type="hidden" name="post_type" value="product">
         <button type="submit" class="bx-btn bx-btn--red">Search</button>
     </form>

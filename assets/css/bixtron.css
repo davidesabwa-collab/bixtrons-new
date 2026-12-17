@@ -506,3 +506,7 @@ body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,.bxc,.woocommerce{font-famil
 .screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.bx-service{grid-template-columns:1fr}.bx-service img{width:100%;height:190px}.bx-search{flex-direction:column}}
 @media (max-width:480px){.bx-cover h1{font-size:2rem}.bx-hero h1{font-size:1.75rem;overflow-wrap:break-word}.bx-lead__text h1{font-size:1.8rem}.bx-section__head h2{font-size:1.4rem}}
+
+/* phone text fit with the wider Bookman face */
+.bx-industries h2{line-height:1.25}
+.bxc__status{white-space:normal!important;line-height:1.3}
