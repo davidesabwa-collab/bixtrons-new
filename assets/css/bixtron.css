@@ -479,6 +479,7 @@ body.admin-bar .bx-header{top:32px}
 
 .bx-brands .brands__brand-section{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important}
 .bx-brands .brands__brand-section .bx-wordmark{display:block;font-size:1.45rem;color:#1d2a38;margin:0}
-.bx-nav{overflow-x:hidden}
+/* drawer only: on desktop any overflow rule on .bx-nav clips the dropdowns */
+@media (max-width:1099.98px){.bx-nav{overflow-x:hidden}}
 .bx-nav__top:focus:not(:focus-visible){outline:0}
 @media (max-width:760px){.bx-brands .brands__brand-section .bx-wordmark{font-size:1.15rem}}
