@@ -15,6 +15,7 @@ $bx_shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink
 <img alt="Bixtron Safety Handlers" id="logo-img-white" src="<?php echo esc_url( pip_asset( 'images/bixtron/bixtron-logo-footer.png' ) ); ?>"/>
 </a>
 <p class="bx-copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( bx_company()['name'] ); ?>.<br/>All rights reserved.</p>
+<div class="bx-pay" aria-label="Payment options"><img src="<?php echo esc_url( pip_asset( 'images/bixtron/pay/mpesa.svg' ) ); ?>" alt="M-PESA" width="60" height="35" loading="lazy"><img src="<?php echo esc_url( pip_asset( 'images/bixtron/pay/paypal.svg' ) ); ?>" alt="PayPal" width="60" height="35" loading="lazy"><img src="<?php echo esc_url( pip_asset( 'images/bixtron/pay/mastercard.svg' ) ); ?>" alt="Mastercard" width="60" height="35" loading="lazy"><img src="<?php echo esc_url( pip_asset( 'images/bixtron/pay/card.svg' ) ); ?>" alt="Credit and debit cards" width="60" height="35" loading="lazy"></div>
 </div><!-- #map -->
 <div class="links">
 <h4>About Us</h4>
